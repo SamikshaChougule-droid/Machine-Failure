@@ -9,41 +9,38 @@ Original file is located at
 
 import streamlit as st
 import joblib
+import pandas as pd
 
 model = joblib.load("machine_model.pkl")
 
-
-st.title("Machine Failure Predication..!")
+st.title("Machine Failure Prediction")
 
 footfall = st.number_input("Footfall")
 tempMode = st.number_input("Temperature Mode")
 AQ = st.number_input("Air Quality")
-RH = st.number_input("Humidity")
-USS	= st.number_input("Ultrasonic Sensor")
+USS = st.number_input("Ultrasonic Sensor")
 CS = st.number_input("Current Sensor")
-IR = st.number_input("IR Sensor")
-VOC	= st.number_input("VOC Sensor")
-RP	= st.number_input("RPM Sensor")
-IP	= st.number_input("IP Sensor")
-Temperature	= st.number_input("Temperature")
-Humidity	= st.number_input("Humidity")
-fail = model.predict([[footfall,tempMode,AQ,RH,USS,CS,IR,VOC,RP,IP,Temperature,Humidity]])
+VOC = st.number_input("VOC Sensor")
+RP = st.number_input("RPM Sensor")
+IP = st.number_input("IP Sensor")
+Temperature = st.number_input("Temperature")
 
 input_data = pd.DataFrame({
-    'Footfall': [footfall],
-    'Temperature Mode': [tempMode],
-    'Air Quality': [AQ],
-    'Humidity': [RH],
-    'Ultrasonic Sensor': [USS],
-    'Current Sensor': [CS],
-    'IR Sensor': [IR],
-    'VOC Sensor': [VOC],
-    'RPM Sensor': [RP],
-    'IP Sensor': [IP],
-    'Temperature': [Temperature],
-    'Humidity': [Humidity]
+    'footfall': [footfall],
+    'tempMode': [tempMode],
+    'AQ': [AQ],
+    'USS': [USS],
+    'CS': [CS],
+    'VOC': [VOC],
+    'RP': [RP],
+    'IP': [IP],
+    'Temperature': [Temperature]
 })
 
 if st.button("Predict"):
-    fail = model.predict(input_data)
-    st.write(f"Predicted Failure: {fail[0]}")
+    prediction = model.predict(input_data)
+
+    if prediction[0] == 1:
+        st.error(" Machine Failure Detected!")
+    else:
+        st.success("Machine is Working Normally")
